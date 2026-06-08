@@ -1,0 +1,4 @@
+document.getElementById('year').textContent = new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn');const nav=document.getElementById('nav');if(menuBtn){menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const counters=document.querySelectorAll('[data-count]');const cObs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target;let target=parseInt(el.dataset.count,10);let cur=0;let step=Math.max(1,Math.ceil(target/55));let timer=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(timer)}el.textContent=target===4?cur:cur+'+';},24);cObs.unobserve(el);});},{threshold:.5});counters.forEach(c=>cObs.observe(c));
